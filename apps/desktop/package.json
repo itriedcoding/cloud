@@ -1,0 +1,28 @@
+{
+  "name": "desktop-app",
+  "version": "0.1.0",
+  "private": true,
+  "main": "dist/main.js",
+  "scripts": {
+    "dev": "electronmon .",
+    "build": "tsc -p tsconfig.json && electron-builder",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "electron": "31.4.0"
+  },
+  "devDependencies": {
+    "electron-builder": "24.13.3",
+    "electronmon": "2.0.2",
+    "typescript": "5.6.3",
+    "@types/node": "20.11.30"
+  },
+  "build": {
+    "appId": "com.example.cloudvm",
+    "productName": "Cloud VM Platform",
+    "directories": { "buildResources": "build" },
+    "win": { "target": ["nsis", "portable"], "artifactName": "CloudVM-${version}-win.${ext}" },
+    "mac": { "target": ["dmg", "zip"], "artifactName": "CloudVM-${version}-mac.${ext}" },
+    "linux": { "target": ["AppImage", "deb"], "artifactName": "CloudVM-${version}-linux.${ext}" }
+  }
+}
