@@ -1,0 +1,25 @@
+{
+  "name": "compute-orchestrator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsup src/index.ts --format esm,cjs --dts --out-dir dist",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "fastify": "^4.28.1",
+    "zod": "^3.23.8",
+    "@shared": "workspace:*",
+    "pino": "^9.5.0"
+  },
+  "devDependencies": {
+    "tsx": "4.19.1",
+    "tsup": "8.3.5",
+    "typescript": "5.6.3",
+    "@types/node": "20.11.30"
+  }
+}
